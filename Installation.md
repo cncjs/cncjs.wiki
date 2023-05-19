@@ -265,3 +265,13 @@ To view the container in your terminal, use:
 ```
 docker attach cncjs
 ```
+
+To do system cleanup, use:
+```
+docker system prune --all
+```
+
+To delete volumes currently not being used by a running or stopped container, use:
+```
+docker system prune --all --volumes
+```
