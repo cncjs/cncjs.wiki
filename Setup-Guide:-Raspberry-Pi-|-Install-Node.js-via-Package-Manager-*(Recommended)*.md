@@ -13,7 +13,7 @@ The first step is to open a terminal (console) window.  If you are using the gra
 Enter these commands, one at a time, at the terminal prompt.
 
 ```
-curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
 sudo apt install -y nodejs build-essential npm
 sudo npm install -g npm@latest
 ```
