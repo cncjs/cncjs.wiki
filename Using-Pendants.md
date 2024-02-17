@@ -48,7 +48,7 @@ You need to add a "mountPoints" section.  It can go anywhere in the file, but yo
 ```
 
 * The "route" portion is the URL suffix you will use to access the pendant from the browser.  The name can be anything that you like.
-* The "target" portion is the directory where you copied (git cloned, zip extracted, or whatever) the pendant code. You will need to edit the example above to reflect where you put the code. It is best to use `/` as a path separator, even on Windows machines where the official separator is `\```.
+* The "target" portion is the directory where you copied (git cloned, zip extracted, or whatever) the pendant code. You will need to edit the example above to reflect where you put the code. It is best to use `/` as a path separator, even on Windows machines where the official separator is `\`.
 * Notice the `/src` suffix on the directory name.  If that is missing, it will not work.
 
 You can have multiple pendants at once, like this
