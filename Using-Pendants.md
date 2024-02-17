@@ -71,7 +71,7 @@ You can have multiple pendants at once, like this
 
 ## Running Pendants
 
-To use a pendant you must browse to a URL that includes the pendant name at the end.  If the main CNCjs UI is at the URL `http://localhost:8000`, the tinyweb pendant would be at `http://localhost:8000/tinyweb`.  The suffix is not necessarily "tinyweb", but rather whatever value you used in the `"route"` line in `.cncjs`.
+To use a pendant you must browse to a URL that includes the pendant name at the end.  If the main CNCjs UI is at the URL `http://localhost:8000`, the tinyweb pendant would be at `http://localhost:8000/tinyweb`.  The suffix is not necessarily `tinyweb`, but rather whatever value you used in the `"route"` line in `.cncrc`.
 
 ### Running Pendants from the CNCjs App
 
