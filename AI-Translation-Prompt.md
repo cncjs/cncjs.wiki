@@ -1,3 +1,5 @@
+
+````
 Your task is to provide a professional translation service for CNC machinery terminology. The JSON contains keys in English, and you are required to translate the values into the following languages
 
 ```js
@@ -30,3 +32,5 @@ Here is the JSON data. Please provide separate JSON translations for each langua
   "bar": "bar"
 }
 ```
+
+````
