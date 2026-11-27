@@ -1,6 +1,7 @@
 ## index
 
 * [Workspace](#workspace)
+  - [Autolevel Widget](#autolevel-widget)
   - [Custom Widget](#custom-widget)
 * [Settings](#settings)
   - [General](#general)
@@ -200,6 +201,30 @@ Note that Marlin does not permit multiple GCode words on the same line, so if yo
 
 This widget helps you use a touch plate to set your Z zero offset.
 
+### Autolevel Widget
+
+Autolevel measures surface height at multiple XY positions and uses those measurements to adjust the Z coordinates in a G-code file. Use it for jobs that need a consistent cutting depth across an uneven surface, such as PCB isolation milling. It supports Grbl, Marlin, Smoothie, and TinyG.
+
+In the workspace, open **Manage Widgets**, select **Autolevel Widget**, and click **OK**.
+
+#### Tutorial: Probe a new surface
+
+1. With the spindle stopped, secure the workpiece and verify the probe wiring and input using your controller’s documentation. Set the work coordinate origin for the job.
+2. Select **Start New Probe**. In **Z-Axis Settings**, review **Clearance Z**, **Start Z**, **End Z**, and **Probe Feedrate**. Check that the clearance is above the workpiece and fixtures and that the probe travel stays within safe limits.
+3. In **Probe Area**, set the XY bounds to cover the toolpath and set **Step X** and **Step Y** for the probe grid. If available, use **Scan Pattern** and **Scan Direction** to change the visit order without changing the grid. Check the path in the Visualizer before starting.
+4. Run **Test Probe** to check contact at the current XY position. Do not proceed if contact is not detected or the motion is unexpected.
+5. Select **Start Probing** and monitor the scan. Review **Probe Results** and the surface preview before applying compensation. If measurements are missing or unexpected, check the setup and probe again.
+
+#### Tutorial: Apply compensation or reuse a probe file
+
+1. Use the **Apply Compensation** view after a new scan. To reuse a saved `.probe` file, select **Load Probe Data** from the widget’s start screen. Only reuse it if the surface, fixture, and work coordinate origin still match the original scan.
+2. Select **Load G-code file** in the Autolevel widget. CNCjs applies the probe data and loads the compensated program into the workspace as `AL_<filename>`.
+3. Review the compensated toolpath and clearances in the Visualizer before running the job. To use the file elsewhere, select **Export Compensated G-code**. Select **Export Probe Data** to save the measurements for later use.
+
+If you select **Stop Probing** and confirm, CNCjs resets the controller and cancels the scan. Check the controller state and work origin before continuing.
+
+See the [scan pattern screenshots](https://github.com/cncjs/cncjs/pull/1002#issuecomment-6769132639) for examples of the path preview.
+
 ### Spindle Widget
 
 This widget provides the spindle control.
@@ -227,8 +252,48 @@ Choose **More → Enter Full Screen** to expand the widget within the CNCjs work
 
 #### Adapt the embedded page
 
-- **Color scheme:** On CNCjs versions with the light/dark setting, use `@media (prefers-color-scheme: dark)` in the iframe stylesheet to apply dark styles. The page can [follow the embedding element’s CSS color scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme#embedded_elements) without reading CNCjs’s `data-color-mode` attribute or receiving a message.
-- **Fullscreen notifications (not yet released):** [PR #1060](https://github.com/cncjs/cncjs/pull/1060) documents how an embedded page can read its initial fullscreen state from the `change` reply and handle later `widget:fullscreenchange` messages. These messages describe the widget layout, not browser fullscreen.
+##### Follow the CNCjs color scheme
+
+On CNCjs versions with a light/dark setting, use [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme#embedded_elements) in the embedded page’s stylesheet. It follows the embedding element’s CSS color scheme, including across origins. The iframe does not need to read CNCjs’s `data-color-mode` attribute or receive a theme message.
+
+```css
+:root {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #181818;
+    color: #eee;
+  }
+}
+```
+
+##### Receive widget fullscreen notifications
+
+**Not yet released.** This example listens for the initial `change` reply and later `widget:fullscreenchange` messages. The messages describe the widget layout, not browser fullscreen. Register the listener before your widget sends its existing `connect` message. Set `cncjsOrigin` to the exact origin of your CNCjs instance.
+
+```js
+const cncjsOrigin = 'http://localhost:8000';
+
+window.addEventListener('message', (event) => {
+  if (event.source !== window.parent || event.origin !== cncjsOrigin) {
+    return;
+  }
+
+  const { type, payload } = event.data?.action ?? {};
+  if (type !== 'change' && type !== 'widget:fullscreenchange') {
+    return;
+  }
+
+  // Serial port changes do not include fullscreen.
+  if (typeof payload?.fullscreen === 'boolean') {
+    document.documentElement.classList.toggle('widget-fullscreen', payload.fullscreen);
+  }
+});
+```
+
+Use `.widget-fullscreen` in the embedded page’s stylesheet to show more detail when the widget has more room.
 
 ---
 
