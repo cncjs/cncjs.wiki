@@ -271,7 +271,7 @@ On CNCjs versions with a light/dark setting, use [`prefers-color-scheme`](https:
 
 ##### Receive widget fullscreen notifications
 
-**Not yet released.** This example listens for the initial `change` reply and later `widget:fullscreenchange` messages. The messages describe the widget layout, not browser fullscreen. Register the listener before your widget sends its existing `connect` message. Set `cncjsOrigin` to the exact origin of your CNCjs instance.
+This example listens for the initial `change` reply and later `widget:fullscreenchange` messages. The messages describe the widget layout, not browser fullscreen. Register the listener before your widget sends its existing `connect` message. Set `cncjsOrigin` to the exact origin of your CNCjs instance.
 
 ```js
 const cncjsOrigin = 'http://localhost:8000';
