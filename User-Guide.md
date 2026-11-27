@@ -36,106 +36,27 @@ These actions change your current layout. To make a backup, use [Workspace setti
 
 ## Widgets
 
-### Connect and review a job
+Widgets are listed in alphabetical order. Use [Manage Widgets](#arrange-your-widgets) to show widgets that are not in your workspace.
 
-#### Connection Widget
-
-Use this widget to open or close the serial connection to your controller.
-
-#### Visualizer Widget
-
-Use the Visualizer to inspect a G-code file and simulate its toolpath. In 3D mode, choose **Top View**, **Front View**, **Left Side View**, **Right Side View**, or **3D View**. CNCjs saves your selected view and restores it when you return to the workspace.
-
-#### G-code Widget
-
-Use this widget to check the program bounds and the status of G-code commands. The progress bar counts lines the controller has acknowledged, not lines sent. A full bar is not proof that the tool has stopped moving.
-
-#### Console Widget
-
-Use the Console to read controller messages and send commands to the connected controller. Open **Console Settings** to change the font size, terminal colors, rows, or columns. In the terminal, each command must fit on one line.
-
-On a touch screen, select **Show command input** to open a separate command field. The terminal becomes read-only. Enter a command in the field, then select **Send**.
-
-### Move and control tools
-
-#### Axes Widget
-
-Use this widget to see axis positions, jog, home, or set work zero. Menus show the command for the connected controller and offer different actions by controller. For example, **Home Machine** uses `$H` on Grbl, `G28` on Marlin and Smoothie, and `G28.2` with axis arguments on TinyG. Grbl needs firmware support for single-axis homing. Homing is not the same as setting work zero.
-
-#### Probe Widget
-
-Use a touch plate to set the work Z zero offset at a point. For a surface-height map, use Autolevel instead.
-
-#### Autolevel Widget
-
-Use Autolevel to measure surface height across a grid and adjust the Z coordinates in a G-code file.
-
-- <a name="tutorial-probe-a-new-surface"></a>[Probe a new surface](Autolevel#tutorial-probe-a-new-surface)
-- <a name="tutorial-apply-compensation-or-reuse-a-probe-file"></a>[Apply compensation or reuse a probe file](Autolevel#tutorial-apply-compensation-or-reuse-a-probe-file)
-
-#### Tool Widget
-
-Use this widget to manage tool changes during a job. See the [Tool Widget](Tool-Widget) and [Tool Change](Tool-Change) guides.
-
-#### Spindle Widget
-
-Use this widget to control the spindle.
-
-#### Laser Widget
-
-Use this widget to control laser intensity and turn the laser on or off.
-
-### Check a controller
-
-#### Grbl Widget
-
-Use this widget to see Grbl state and access Grbl-specific actions.
-
-> **Historical controller note:** The values below refer to the listed firmware versions. Check the status-mask documentation for your firmware before you change a controller setting.
-
-Set `$10=2` for Grbl v1.1d (or `$10=15` for Grbl v0.9) to see planner buffer and receive buffer in queue reports.
-
-![](https://cloud.githubusercontent.com/assets/447801/20649442/5912660e-b4fb-11e6-8ff8-60b2602f5d79.png)
-
-#### Marlin Widget
-
-Use this widget to see Marlin state and access Marlin-specific actions.
-
-#### Smoothie Widget
-
-Use this widget to see Smoothie state and access Smoothie-specific actions.
-
-#### TinyG Widget
-
-Use this widget to see TinyG state and access TinyG-specific actions.
-
-### Add a workflow or view
-
-#### Macro Widget
-
-<a name="creating-variables"></a>
-<a name="replacements"></a>
-<a name="system-variables"></a>
-<a name="bounding-box"></a>
-<a name="machine-position"></a>
-<a name="work-position"></a>
-<a name="modal-group"></a>
-<a name="examples"></a>
-
-Use macros to automate repeated G-code tasks. See [Macros](Macros) for syntax, system variables, and examples.
-
-#### Webcam Widget
-
-Use this widget to monitor a camera. In **Webcam Settings**, choose **Use a built-in camera or a connected webcam** and select a video device, or choose **Connect to an IP camera** and enter its stream URL. For streaming on a Raspberry Pi, see the [webcam FAQ](FAQ#webcam-streaming-with-raspberry-pi) or the [CNCjs site FAQ](https://cnc.js.org/docs/faq/).
-
-#### Custom Widget
-
-<a name="set-up-a-custom-widget"></a>
-<a name="adapt-the-embedded-page"></a>
-<a name="follow-the-cncjs-color-scheme"></a>
-<a name="receive-widget-fullscreen-notifications"></a>
-
-Use this widget to embed a web page you trust in your workspace. See [Custom Widgets](Custom-Widgets) to set up the iframe, follow the color scheme, or receive fullscreen notifications.
+- <a name="move-and-control-tools"></a><a name="autolevel-widget"></a>[Autolevel widget](Autolevel) — Measure surface heights on a grid and compensate a G-code file for an uneven surface.
+  - <a name="tutorial-probe-a-new-surface"></a>[Probe a new surface](Autolevel#tutorial-probe-a-new-surface)
+  - <a name="tutorial-apply-compensation-or-reuse-a-probe-file"></a>[Apply compensation or reuse a probe file](Autolevel#tutorial-apply-compensation-or-reuse-a-probe-file)
+- <a name="axes-widget"></a>[Axes widget](Axes-widget) — Read machine and work positions, jog, home, or set work zero.
+- <a name="connect-and-review-a-job"></a><a name="connection-widget"></a>[Connection widget](Connection-widget) — Choose a controller and serial settings, then open or close the port.
+- <a name="console-widget"></a>[Console widget](Console-widget) — Read controller replies and errors or send a command.
+- <a name="add-a-workflow-or-view"></a><a name="custom-widget"></a><a name="set-up-a-custom-widget"></a><a name="adapt-the-embedded-page"></a><a name="follow-the-cncjs-color-scheme"></a><a name="receive-widget-fullscreen-notifications"></a>[Custom widget](Custom-Widgets) — Embed a web page in the workspace.
+- <a name="g-code-widget"></a>[G-code widget](G-code-widget) — Check program bounds, elapsed time, and streaming progress.
+- <a name="check-a-controller"></a><a name="grbl-widget"></a>[Grbl widget](Grbl-widget) — Read Grbl status, active modes, and buffer reports.
+- <a name="laser-widget"></a>[Laser widget](Laser-widget) — Read or adjust the output override and find the separate laser test controls.
+- <a name="macro-widget"></a><a name="creating-variables"></a><a name="replacements"></a><a name="system-variables"></a><a name="bounding-box"></a><a name="machine-position"></a><a name="work-position"></a><a name="modal-group"></a><a name="examples"></a>[Macro widget](Macros) — Save reusable G-code with variables and expressions.
+- <a name="marlin-widget"></a>[Marlin widget](Marlin-widget) — Read Marlin reports and set heater targets on supported hardware.
+- <a name="probe-widget"></a>[Probe widget](Probe-widget) — Find a single contact point and set a work offset or supported tool length offset.
+- <a name="smoothie-widget"></a>[Smoothie widget](Smoothie-widget) — Read Smoothie status and active modes, or open the controller command menu.
+- <a name="spindle-widget"></a>[Spindle widget](Spindle-widget) — Command spindle speed, direction, and supported coolant outputs.
+- <a name="tinyg-widget"></a>[TinyG widget](TinyG-widget) — Read TinyG status, queue, and motor reports.
+- <a name="tool-widget"></a>[Tool widget](Tool-Widget) — Choose how CNCjs handles `M6`, or see [Tool change](Tool-Change) for the separate macro workflow.
+- <a name="visualizer-widget"></a>[Visualizer widget](Visualizer-widget) — Load a G-code file, review the toolpath, and control the job.
+- <a name="webcam-widget"></a>[Webcam widget](Webcam-widget) — View a local camera or network stream in the workspace.
 
 ## Settings
 
@@ -157,14 +78,14 @@ Use **Settings → Workspace** to back up, replace, or reset the current client'
 
 Use **Controller** to choose how the CNCjs server responds to an error in a running G-code program. **Continue execution when an error is detected in the G-code program** lets the program continue instead of pausing on the error. Leave this option off unless you understand the effect on your machine.
 
-### Machine Profiles
+### Machine profiles
 
 Use **Machine Profiles** to create or edit named profiles with machine limits. Select the profile for the current workspace in the Visualizer. The profile shows machine limits in the view; it does not set the controller's firmware limits.
 
 <a name="my-account"></a>
 <a name="account"></a>
 
-### User Accounts
+### User accounts
 
 Use **User Accounts** to add or manage sign-in accounts for this CNCjs server. These accounts are separate from the local workspace settings.
 
@@ -174,7 +95,7 @@ Use **User Accounts** to add or manage sign-in accounts for this CNCjs server. T
 
 ### Commands
 
-Use **Commands** to define named system commands that run on the computer that hosts the CNCjs server. To send reusable G-code to the machine instead, use the [Macro Widget](#macro-widget).
+Use **Commands** to define named system commands that run on the computer that hosts the CNCjs server. To send reusable G-code to the machine instead, see the [Macro widget](Macros).
 
 ### Events
 
@@ -184,11 +105,11 @@ Use **Events** to run an action automatically when a selected event occurs, for 
 
 Use **About** to see your CNCjs version and control whether this client automatically checks for updates.
 
-## Longer guides
+<a name="longer-guides"></a>
 
-- [Autolevel](Autolevel)
-- [Macros](Macros)
-- [Custom Widgets](Custom-Widgets)
+## Related workflows
+
+- [Tool change](Tool-Change) — Follow the original manual tool change macro workflow. To configure how CNCjs handles `M6` instead, use the [Tool widget](Tool-Widget).
 
 <a name="keyboard-shortcuts"></a>
 <a name="contour-shuttlexpress"></a>
@@ -198,6 +119,9 @@ Use **About** to see your CNCjs version and control whether this client automati
 <a name="shuttle-wheel"></a>
 <a name="reduce-humming-sound-when-accelerating-and-decelerating"></a>
 
-- [Keyboard Shortcuts and ShuttleXpress](Keyboard-Shortcuts-and-ShuttleXpress)
+- [Keyboard shortcuts and ShuttleXpress](Keyboard-Shortcuts-and-ShuttleXpress)
   - [Current keyboard shortcuts](Keyboard-Shortcuts-and-ShuttleXpress#current-keyboard-shortcuts)
   - [Configure ShuttleXpress](Keyboard-Shortcuts-and-ShuttleXpress#configure-shuttlexpress)
+- [Using pendants](Using-Pendants)
+
+If something does not work, see [Troubleshooting](Troubleshooting) or the [FAQ](FAQ).

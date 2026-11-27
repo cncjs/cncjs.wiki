@@ -13,6 +13,10 @@ The page must allow embedding in an iframe. If it does not load, open its URL in
 
 Choose **More → Enter Full Screen** to expand the widget within the CNCjs workspace. Choose **More → Exit Full Screen** to return to the workspace layout.
 
+![Custom widget displaying a sample setup checklist](images/widgets/custom.png)
+
+*The enabled Custom widget displays a local example page inside the workspace.*
+
 #### Adapt the embedded page
 
 ##### Follow the CNCjs color scheme
@@ -34,7 +38,9 @@ On CNCjs versions with a light/dark setting, use [`prefers-color-scheme`](https:
 
 ##### Receive widget fullscreen notifications
 
-This example listens for the initial `change` reply and later `widget:fullscreenchange` messages. The messages describe the widget layout, not browser fullscreen. Register the listener before your widget sends its existing `connect` message. Set `cncjsOrigin` to the exact origin of your CNCjs instance.
+The initial `change` reply to the iframe's `connect` message includes `payload.fullscreen`. After that, entering or leaving widget fullscreen sends `widget:fullscreenchange`. A `change` message for a serial port change does not include fullscreen state. These messages describe the widget layout, not browser fullscreen.
+
+Register the listener before sending `connect`. Set `cncjsOrigin` to the exact origin of your CNCjs instance.
 
 ```js
 const cncjsOrigin = 'http://localhost:8000';
