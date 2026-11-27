@@ -11,7 +11,7 @@ Use Console to read controller replies and errors, or send a command to a connec
 - **Terminal:** type a command and press Enter. Check before pasting: the terminal sends each nonempty pasted line immediately. Some controller control keys are also sent without Enter.
 - **Separate command field:** select **Show command input** in the widget header. The terminal becomes read-only. Enter one command in the field and select **Send**. This is useful on a touch screen.
 
-> **Caution:** A command can move the machine, turn on a tool, or change controller settings. Read the full command and check the controller and work area before sending it. To inspect a G-code file, use the [Visualizer](Visualizer-widget) instead of pasting it into the terminal.
+> **Caution:** A command can move the machine, turn on a tool, or change controller settings. Read the full command and check the controller and work area before sending it. To inspect a G-code file, use the [Visualizer](User-Guide#visualizer) instead of pasting it into the terminal.
 
 ## Adjust the display
 

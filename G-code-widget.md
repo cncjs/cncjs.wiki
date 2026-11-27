@@ -1,6 +1,6 @@
 [Back to widgets](User-Guide#widgets)
 
-Use G-code to check the bounds of a loaded file and track how far CNCjs has streamed it. This widget does not load or run a file. Use the [Visualizer](Visualizer-widget) for those controls.
+Use G-code to check the bounds of a loaded file and track how far CNCjs has streamed it. This widget does not load or run a file. Use the [Visualizer](User-Guide#visualizer) for those controls.
 
 ## Read the program bounds
 
