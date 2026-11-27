@@ -1,6 +1,7 @@
 <a name="index"></a>
 
 - [Set up your workspace](#workspace)
+- [Preview a file in the Visualizer](#visualizer)
 - [Find a widget](#widgets)
 - [Change settings](#settings)
 
@@ -34,6 +35,14 @@ These actions change your current layout. To make a backup, use [Workspace setti
 
 *Earlier workspace layout. The controls in your version can look different.*
 
+<a name="visualizer-widget"></a>
+
+## Visualizer
+
+Use the Visualizer in the center of the workspace to load G-code and inspect the toolpath. You can change the 3D view or display the limits from a machine profile. You do not need to select **Run** to preview a file.
+
+See [Visualizer controls](Visualizer-widget) for file loading, view options, and job controls.
+
 ## Widgets
 
 Widgets are listed in alphabetical order. Use [Manage Widgets](#arrange-your-widgets) to show widgets that are not in your workspace.
@@ -55,7 +64,6 @@ Widgets are listed in alphabetical order. Use [Manage Widgets](#arrange-your-wid
 - <a name="spindle-widget"></a>[Spindle widget](Spindle-widget) — Command spindle speed, direction, and supported coolant outputs.
 - <a name="tinyg-widget"></a>[TinyG widget](TinyG-widget) — Read TinyG status, queue, and motor reports.
 - <a name="tool-widget"></a>[Tool widget](Tool-Widget) — Choose how CNCjs handles `M6`, or see [Tool change](Tool-Change) for the separate macro workflow.
-- <a name="visualizer-widget"></a>[Visualizer widget](Visualizer-widget) — Load a G-code file, review the toolpath, and control the job.
 - <a name="webcam-widget"></a>[Webcam widget](Webcam-widget) — View a local camera or network stream in the workspace.
 
 ## Settings

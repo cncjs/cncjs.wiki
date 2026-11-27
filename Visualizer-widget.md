@@ -1,4 +1,4 @@
-[Back to widgets](User-Guide#widgets)
+[Back to Visualizer](User-Guide#visualizer)
 
 Use the Visualizer to load a G-code file and review its path before you run it. Open a port in the [Connection widget](Connection-widget) first. Check any [Events](User-Guide#events) configured to run when you open a port or load a file.
 

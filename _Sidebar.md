@@ -34,6 +34,7 @@ Site: https://cnc.js.org
 
 * [User guide](https://github.com/cncjs/cncjs/wiki/User-Guide)
   - [Workspace](https://github.com/cncjs/cncjs/wiki/User-Guide#workspace)
+  - [Visualizer](https://github.com/cncjs/cncjs/wiki/User-Guide#visualizer)
   - [Widgets](https://github.com/cncjs/cncjs/wiki/User-Guide#widgets)
     - [Autolevel widget](https://github.com/cncjs/cncjs/wiki/Autolevel)
     - [Axes widget](https://github.com/cncjs/cncjs/wiki/Axes-widget)
@@ -50,7 +51,6 @@ Site: https://cnc.js.org
     - [Spindle widget](https://github.com/cncjs/cncjs/wiki/Spindle-widget)
     - [TinyG widget](https://github.com/cncjs/cncjs/wiki/TinyG-widget)
     - [Tool widget](https://github.com/cncjs/cncjs/wiki/Tool-Widget)
-    - [Visualizer widget](https://github.com/cncjs/cncjs/wiki/Visualizer-widget)
     - [Webcam widget](https://github.com/cncjs/cncjs/wiki/Webcam-widget)
   - [Settings](https://github.com/cncjs/cncjs/wiki/User-Guide#settings)
 * [Tool change](https://github.com/cncjs/cncjs/wiki/Tool-Change)
