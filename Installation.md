@@ -134,7 +134,7 @@ Check out an example configuration file [here](https://github.com/cncjs/cncjs/bl
 
 #### Offline page when the server is switched off
 
-This setting is part of [CNCjs PR #1062](https://github.com/cncjs/cncjs/pull/1062) and requires a build that includes that change.
+This setting is available starting with CNCjs v1.14.0.
 
 When the server stops answering, CNCjs keeps the workspace open and tries to reconnect. If the server is routinely switched off, for example by a master switch that also powers the computer running CNCjs, you can have the page switch to an offline page. The offline page reloads CNCjs once the server is back. Add this to your `.cncrc`:
 
