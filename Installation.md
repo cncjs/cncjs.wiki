@@ -132,6 +132,22 @@ The configuration file <b>.cncrc</b> contains settings that are equivalent to th
 
 Check out an example configuration file [here](https://github.com/cncjs/cncjs/blob/master/examples/.cncrc).
 
+#### Offline page when the server is switched off
+
+This setting is part of [CNCjs PR #1062](https://github.com/cncjs/cncjs/pull/1062) and requires a build that includes that change.
+
+When the server stops answering, CNCjs keeps the workspace open and tries to reconnect. If the server is routinely switched off, for example by a master switch that also powers the computer running CNCjs, you can have the page switch to an offline page. The offline page reloads CNCjs once the server is back. Add this to your `.cncrc`:
+
+```json
+{
+    "connectionRecovery": {
+        "offlineFallback": true
+    }
+}
+```
+
+`connectionRecovery.offlineFallback` defaults to `false`. Only the boolean `true` enables automatic switching. CNCjs switches after 30 seconds of continuous HTTP failure, measured from the first failed probe. A successful probe resets the timer. The switch happens when a probe completes, so it can take a few seconds longer. If only the socket is disconnected and HTTP still works, CNCjs keeps the workspace open. Automatic switching requires a service worker controlling the page (HTTPS or localhost). CNCjs reads the setting when the page loads. Reloading or opening the app root while offline can still show the offline page with this setting disabled.
+
 ### File Format
 ```json
 {
