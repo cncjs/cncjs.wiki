@@ -162,6 +162,9 @@ When the server stops answering, CNCjs keeps the workspace open and tries to rec
   "accessTokenLifetime": "30d",
   "allowRemoteAccess": false,
   "controller": "",
+  "connectionRecovery": {
+    "offlineFallback": false
+  },
   "state": {
     "checkForUpdates": true
   },
