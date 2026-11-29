@@ -24,6 +24,18 @@ In the current interface, the **Test Probe** dialog starts the test only after y
 
 If you select **Stop Probing** and confirm, CNCjs resets the controller and cancels the scan. Check the controller state and work origin before continuing.
 
+### Adjust Heightmap opacity in the 3D Visualizer
+
+> **Preview:** This control is part of [PR #1077](https://github.com/cncjs/cncjs/pull/1077) and is not in the current release.
+
+When the 3D Visualizer shows a heightmap from a probe scan or a loaded `.probe` file, select **Heightmap opacity** in the upper-right corner of the canvas. The default is **50%** if you have not saved a preference. Lower the opacity to see the toolpath more clearly. The Z-offset labels remain visible.
+
+Opacity changes only the display. It does not change the probe data, the G-code, or whether compensation is applied.
+
+![Compensated toolpath in the 3D Visualizer with Heightmap opacity at the default 50%](https://raw.githubusercontent.com/wiki/cncjs/cncjs/images/autolevel-heightmap-opacity-50.png)
+
+![The same toolpath and view with Heightmap opacity reduced to 20%](https://raw.githubusercontent.com/wiki/cncjs/cncjs/images/autolevel-heightmap-opacity-20.png)
+
 ### Scan order
 
 In **Probe Area**, **Scan Pattern** sets the order in which CNCjs visits the points. **Raster** visits each line in the same direction. **Zigzag** reverses direction on each new line. **Spiral In** starts outside and works inward; **Spiral Out** starts inside and works outward. **Scan Direction** offers **Along X Axis** or **Along Y Axis**. These settings change the visit order, not the grid. The setup view shows a scan preview.
