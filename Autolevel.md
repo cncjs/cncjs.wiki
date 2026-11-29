@@ -26,8 +26,6 @@ If you select **Stop Probing** and confirm, CNCjs resets the controller and canc
 
 ### Adjust Heightmap opacity in the 3D Visualizer
 
-> **Preview:** This control is part of [PR #1077](https://github.com/cncjs/cncjs/pull/1077) and is not in the current release.
-
 When the 3D Visualizer shows a heightmap from a probe scan or a loaded `.probe` file, select **Heightmap opacity** in the upper-right corner of the canvas. The default is **50%** if you have not saved a preference. Lower the opacity to see the toolpath more clearly. The Z-offset labels remain visible.
 
 Opacity changes only the display. It does not change the probe data, the G-code, or whether compensation is applied.
